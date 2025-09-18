@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Daftar Contoh</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #f5f5f5; }
+    button { background: blue; color:white; border: none; padding: 6px 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Daftar Harga Pengujian Balai POM di Ambon</h2>
+  <p>Pilih parameter untuk menghitung biaya uji per-parameter</p>
+  <table id="sampleTable">
+    <thead>
+      <tr><th>No</th><th>Nama</th><th>Aksi</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <script src="https://bspjiambon.id/assets/js/jquery.js"></script>
+<script src="https://bspjiambon.id/assets/js/bootstrap.min.js"></script>
+  <script>
+    fetch('data.json')
+    .then(res => res.json())
+    .then(data => {
+      const tbody = document.querySelector('#sampleTable tbody');
+      data.samples.forEach((s, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${i+1}</td>
+          <td>${s.name}</td>
+          <td><button onclick="goDetail(${s.id_sample})">Pilih Parameter</button></td>`;
+        tbody.appendChild(tr);
+      });
+    });
+
+  function goDetail(id) {
+    window.location.href = `detail.html?sample=${id}`;
+  }
+
+  </script>
+</body>
+</html>
